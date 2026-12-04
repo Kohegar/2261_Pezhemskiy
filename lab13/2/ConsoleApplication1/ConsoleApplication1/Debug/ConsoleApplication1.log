@@ -1,0 +1,10 @@
+﻿  ConsoleApplication1.cpp
+d:\2261\lab13\2\consoleapplication1\consoleapplication1\extbox.h(17): error C2248: box::length: невозможно обратиться к private член, объявленному в классе "box"
+  d:\2261\lab13\2\consoleapplication1\consoleapplication1\box.h(6): note:  см. объявление "box::length"
+  d:\2261\lab13\2\consoleapplication1\consoleapplication1\box.h(4): note:  см. объявление "box"
+d:\2261\lab13\2\consoleapplication1\consoleapplication1\extbox.h(17): error C2248: box::widht: невозможно обратиться к private член, объявленному в классе "box"
+  d:\2261\lab13\2\consoleapplication1\consoleapplication1\box.h(7): note:  см. объявление "box::widht"
+  d:\2261\lab13\2\consoleapplication1\consoleapplication1\box.h(4): note:  см. объявление "box"
+d:\2261\lab13\2\consoleapplication1\consoleapplication1\extbox.h(17): error C2248: box::height: невозможно обратиться к private член, объявленному в классе "box"
+  d:\2261\lab13\2\consoleapplication1\consoleapplication1\box.h(8): note:  см. объявление "box::height"
+  d:\2261\lab13\2\consoleapplication1\consoleapplication1\box.h(4): note:  см. объявление "box"
