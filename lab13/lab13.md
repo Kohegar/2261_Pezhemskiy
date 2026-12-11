@@ -58,6 +58,8 @@ box *y = new extbox(10, 6, 3, 1);
 ![alt text](image-2.png)
 
 При вызове y->volume() сработал метод базового класса box::volume()
+
+
 ### Задание 5 **(2)**
 
 *Измените класс* **box** *из предыдущего задания, сделав метод* **volume** *виртуальным.*
@@ -71,12 +73,55 @@ box *y = new extbox(10, 6, 3, 1);
 
 *В отчет запишите выводы.*
 
+
+**Ответ**
+
+![alt text](image.png)
+
+Когда поле стало виртуальным, методы стали вызываться по типу содержимого.
+
+Если методы виртуальные, нужно работать через указатели
+
+Размеры объектов увеличись на 8 байт.
+
+
 ### Задание 6 **(3)**
 
 *Напишите программу, в которой будет создаваться вектор из 8 объектов классов* **box** и **extbox**. 
 *В векторе должны храниться указатели на объекты различных классов. Далее требуется упорядочить коробки
 в векторе по возрастанию их объема.* *После сортировки программа должна выводить размеры коробок.*
 
+**Ответ**
+
+![alt text](image-1.png)
+
+```cpp
+#include <iostream>
+#include "box.h"
+#include "extbox.h"
+#include <vector>
+#include <algorithm>
+
+int main() {
+	std::vector<box*> boxes = { new box(10, 8, 5), new box(1, 1, 1), new box(20, 10, 5), new box(8, 16, 10),
+		new extbox(10, 10, 5, 1), new extbox(30, 18, 8, 3), new extbox(10, 10, 10, 2), new extbox(8, 8, 8, 3) };
+
+	std::sort(boxes.begin(), boxes.end(), [](const box *a, const box *b) {
+		return a->volume() < b->volume();
+	});
+
+	for (auto b : boxes) {
+		b->print();
+		std::cout << "volume = " << b->volume() << std::endl;
+		std::cout << "-----------------" << std::endl;
+	}
+	for (auto b : boxes) {
+		delete b;
+	}
+	boxes.clear();
+	return 0;
+}
+```
 
 ### Задание 7 **(4)**
 
